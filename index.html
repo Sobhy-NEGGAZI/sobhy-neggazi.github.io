@@ -2,604 +2,734 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d16">
-<meta name="description" content="Sobhy Neggazi — IT Infrastructure, Systems Engineering, Cloud Architecture and Digital Resilience.">
-<title>Sobhy Neggazi | Infrastructure & Resilience</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="Sobhy Neggazi — IT Infrastructure, Data Center Systems, Linux, Automation and Digital Resilience.">
+  <title>Sobhy Neggazi | Digital Infrastructure</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --bg: #080d16;
-  --surface: #101a29;
-  --text: #eaf1fa;
-  --muted: #91a1b7;
-  --accent: #56d8ca;
-  --blue: #6b9cff;
-  --border: rgba(151,180,211,.14);
-}
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0d1420;
+      --panel2: #101b29;
+      --text: #edf5ff;
+      --muted: #8b9bb0;
+      --cyan: #4de8e0;
+      --blue: #5594ff;
+      --line: rgba(150,190,230,.13);
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior:smooth; }
+    html { scroll-behavior: smooth; }
 
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Inter',sans-serif;
-  overflow-x:hidden;
-}
+    body {
+      background:
+        radial-gradient(ellipse at 78% 8%, rgba(32,105,180,.16), transparent 32%),
+        radial-gradient(ellipse at 5% 45%, rgba(35,190,190,.07), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
 
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-1;
-  background:
-    radial-gradient(ellipse at 80% 15%,rgba(54,133,181,.13),transparent 40%),
-    radial-gradient(ellipse at 10% 65%,rgba(42,180,166,.08),transparent 40%);
-}
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(130,170,210,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130,170,210,.055) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
 
-a { color:inherit; text-decoration:none; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
 
-.container { width:min(1160px,90%); margin:auto; }
+    .container { width: min(1160px, 90%); margin: auto; }
 
-nav {
-  height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--border);
-}
+    .mono {
+      font-family: var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
 
-.logo {
-  font-size:20px;
-  font-weight:800;
-  letter-spacing:-1px;
-}
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 5;
+      background: rgba(7,11,18,.72);
+      backdrop-filter: blur(18px);
+    }
 
-.logo span { color:var(--accent); }
+    .brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
 
-.nav-links {
-  display:flex;
-  gap:32px;
-  list-style:none;
-  color:var(--muted);
-  font-size:13px;
-}
+    .brand span { color: var(--cyan); }
 
-.nav-links a:hover { color:var(--accent); }
+    nav { display: flex; align-items: center; gap: 30px; }
 
-.status {
-  font-family:'DM Mono',monospace;
-  color:var(--accent);
-  font-size:11px;
-  letter-spacing:1px;
-}
+    nav a {
+      font-size: 12px;
+      color: var(--muted);
+      transition: color .25s;
+    }
 
-.hero {
-  min-height:650px;
-  display:grid;
-  grid-template-columns:1.15fr .85fr;
-  align-items:center;
-  gap:50px;
-  padding:90px 0;
-}
+    nav a:hover { color: var(--cyan); }
 
-.eyebrow {
-  font-family:'DM Mono',monospace;
-  font-size:12px;
-  color:var(--accent);
-  letter-spacing:2px;
-  margin-bottom:28px;
-}
+    .nav-cta {
+      border: 1px solid rgba(77,232,224,.45);
+      color: var(--cyan);
+      padding: 10px 15px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
 
-h1 {
-  font-size:clamp(48px,7vw,82px);
-  line-height:1.03;
-  letter-spacing:-5px;
-  font-weight:800;
-}
+    .hero {
+      min-height: 690px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 45px;
+      padding: 95px 0 100px;
+    }
 
-h1 span {
-  color:transparent;
-  -webkit-text-stroke:1px var(--accent);
-}
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--cyan);
+      font: 11px var(--mono);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
 
-.hero-description {
-  color:var(--muted);
-  font-size:16px;
-  line-height:1.9;
-  max-width:570px;
-  margin:30px 0;
-}
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--cyan);
+    }
 
-.actions { display:flex; gap:14px; flex-wrap:wrap; }
+    h1 {
+      font-size: clamp(48px, 6.7vw, 83px);
+      line-height: .99;
+      letter-spacing: -.075em;
+      font-weight: 800;
+    }
 
-.btn {
-  display:inline-block;
-  padding:14px 22px;
-  border:1px solid var(--border);
-  border-radius:5px;
-  font-size:13px;
-  transition:.3s;
-}
+    h1 .outline {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(210,230,255,.65);
+    }
 
-.btn.primary {
-  background:var(--accent);
-  color:#071311;
-  border-color:var(--accent);
-  font-weight:700;
-}
+    h1 .accent { color: var(--cyan); }
 
-.btn:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .hero-description {
+      color: var(--muted);
+      max-width: 510px;
+      line-height: 1.9;
+      font-size: 14px;
+      margin: 30px 0 34px;
+    }
 
-.visual {
-  position:relative;
-  min-height:390px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
 
-.orbit {
-  width:300px;
-  height:300px;
-  border:1px solid rgba(86,216,202,.25);
-  border-radius:50%;
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  animation:rotate 28s linear infinite;
-}
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 20px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: var(--mono);
+      letter-spacing: .06em;
+      transition: .25s;
+    }
 
-.orbit::before {
-  content:"";
-  position:absolute;
-  inset:30px;
-  border:1px dashed rgba(107,156,255,.4);
-  border-radius:50%;
-}
+    .button-primary {
+      color: #061116;
+      background: var(--cyan);
+      font-weight: 500;
+    }
 
-.orbit::after {
-  content:"";
-  position:absolute;
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  background:var(--accent);
-  top:30px;
-  left:60px;
-  box-shadow:0 0 25px var(--accent);
-}
+    .button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(77,232,224,.22);
+    }
 
-.core {
-  width:125px;
-  height:125px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(86,216,202,.25),rgba(16,26,41,.1));
-  border:1px solid rgba(86,216,202,.6);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-family:'DM Mono',monospace;
-  font-size:15px;
-  color:var(--accent);
-  box-shadow:0 0 65px rgba(86,216,202,.12);
-}
+    .button-secondary {
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
 
-.node {
-  position:absolute;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:var(--blue);
-  box-shadow:0 0 18px var(--blue);
-}
+    .button-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
 
-.node.one { top:10%; right:25%; }
-.node.two { bottom:12%; left:18%; }
-.node.three { bottom:25%; right:8%; }
+    .visual {
+      min-height: 430px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
 
-@keyframes rotate { to { transform:rotate(360deg); } }
+    .visual::before, .visual::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(77,232,224,.16);
+      border-radius: 50%;
+      width: 340px;
+      height: 340px;
+      animation: orbit 28s linear infinite;
+    }
 
-.metrics {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  padding:28px 0;
-}
+    .visual::after {
+      width: 440px;
+      height: 440px;
+      border-color: rgba(85,148,255,.13);
+      animation-direction: reverse;
+      animation-duration: 38s;
+    }
 
-.metric { padding:10px 24px; border-right:1px solid var(--border); }
-.metric:first-child { padding-left:0; }
-.metric:last-child { border:0; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
 
-.metric strong {
-  display:block;
-  font-size:13px;
-  margin-bottom:8px;
-}
+    .core {
+      width: 220px;
+      height: 260px;
+      border: 1px solid rgba(77,232,224,.35);
+      border-radius: 9px;
+      background: linear-gradient(145deg, rgba(20,49,66,.9), rgba(9,17,29,.96));
+      box-shadow: 0 0 65px rgba(44,205,211,.12), inset 0 0 35px rgba(77,232,224,.05);
+      position: relative;
+      z-index: 1;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: perspective(900px) rotateY(-12deg) rotateX(5deg);
+    }
 
-.metric small {
-  color:var(--muted);
-  font-size:11px;
-  font-family:'DM Mono',monospace;
-}
+    .core-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--cyan);
+      font: 9px var(--mono);
+    }
 
-section { padding:105px 0; }
+    .server-stack { display: grid; gap: 10px; }
 
-.section-label {
-  color:var(--accent);
-  font-family:'DM Mono',monospace;
-  font-size:11px;
-  letter-spacing:2px;
-  margin-bottom:17px;
-}
+    .server {
+      height: 36px;
+      border: 1px solid rgba(120,190,220,.2);
+      background: rgba(30,68,83,.25);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 11px;
+    }
 
-h2 {
-  font-size:clamp(30px,4vw,43px);
-  letter-spacing:-2px;
-  margin-bottom:18px;
-}
+    .server span {
+      height: 4px;
+      width: 55%;
+      background: linear-gradient(90deg, var(--cyan), rgba(77,232,224,.08));
+      border-radius: 4px;
+    }
 
-.section-intro {
-  color:var(--muted);
-  max-width:620px;
-  line-height:1.8;
-  font-size:14px;
-  margin-bottom:45px;
-}
+    .server i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 9px var(--cyan);
+    }
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
+    .core-bottom {
+      color: #a3b8c9;
+      font: 9px var(--mono);
+      display: flex;
+      justify-content: space-between;
+    }
 
-.card {
-  background:linear-gradient(145deg,rgba(16,26,41,.95),rgba(10,17,28,.85));
-  border:1px solid var(--border);
-  padding:29px;
-  border-radius:7px;
-  transition:.3s;
-}
+    .float-label {
+      position: absolute;
+      z-index: 2;
+      border: 1px solid var(--line);
+      background: rgba(9,17,28,.88);
+      backdrop-filter: blur(12px);
+      padding: 11px 14px;
+      color: var(--muted);
+      font: 9px var(--mono);
+      letter-spacing: .06em;
+    }
 
-.card:hover {
-  transform:translateY(-5px);
-  border-color:rgba(86,216,202,.5);
-}
+    .float-label strong { color: var(--cyan); font-weight: 400; }
+    .label-one { top: 65px; right: 0; }
+    .label-two { bottom: 68px; left: 0; }
 
-.card .number {
-  font-family:'DM Mono',monospace;
-  color:var(--accent);
-  font-size:12px;
-  margin-bottom:27px;
-}
+    .scroll-note {
+      color: #62758b;
+      font: 9px var(--mono);
+      letter-spacing: .16em;
+      margin-top: 65px;
+    }
 
-.card h3 { font-size:17px; margin-bottom:13px; }
+    .section { padding: 105px 0; border-top: 1px solid var(--line); }
 
-.card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
 
-.projects { grid-template-columns:repeat(2,1fr); }
+    .section-index {
+      color: var(--cyan);
+      font: 10px var(--mono);
+      letter-spacing: .15em;
+      margin-bottom: 14px;
+    }
 
-.project-type {
-  color:var(--accent);
-  font-family:'DM Mono',monospace;
-  font-size:10px;
-  letter-spacing:1px;
-  margin-bottom:16px;
-}
+    h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+    }
 
-.project-link {
-  display:inline-block;
-  font-size:12px;
-  margin-top:22px;
-  color:var(--accent);
-}
+    .section-intro {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 390px;
+    }
 
-.project-link:hover { text-decoration:underline; }
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
 
-.stack {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
+    .expertise-card {
+      padding: 28px;
+      min-height: 205px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(17,29,44,.8), rgba(9,15,25,.75));
+      transition: .3s;
+    }
 
-.stack span {
-  padding:12px 17px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:4px;
-  font-size:12px;
-  color:#c6d4e5;
-}
+    .expertise-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(77,232,224,.45);
+      background: var(--panel2);
+    }
 
-.quote {
-  border-left:2px solid var(--accent);
-  padding:25px 30px;
-  background:rgba(16,26,41,.55);
-  color:#c6d4e5;
-  font-size:20px;
-  line-height:1.7;
-  max-width:850px;
-}
+    .card-number { color: var(--cyan); font: 10px var(--mono); }
+    .expertise-card h3 { font-size: 17px; margin: 26px 0 10px; }
+    .expertise-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
 
-.quote small {
-  display:block;
-  font-size:11px;
-  font-family:'DM Mono',monospace;
-  color:var(--accent);
-  margin-top:18px;
-}
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
 
-.contact {
-  text-align:center;
-  padding-bottom:120px;
-}
+    .project {
+      border: 1px solid var(--line);
+      background: rgba(12,20,32,.88);
+      padding: 29px;
+      min-height: 255px;
+      display: flex;
+      flex-direction: column;
+      transition: .3s;
+    }
 
-.contact p {
-  color:var(--muted);
-  margin:20px auto 30px;
-  line-height:1.8;
-  max-width:550px;
-}
+    .project:hover {
+      border-color: rgba(77,232,224,.45);
+      transform: translateY(-4px);
+    }
 
-footer {
-  border-top:1px solid var(--border);
-  padding:28px 0;
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  color:var(--muted);
-  font-size:11px;
-  font-family:'DM Mono',monospace;
-}
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--cyan);
+      font: 10px var(--mono);
+    }
 
-.reveal {
-  opacity:0;
-  transform:translateY(22px);
-  transition:opacity .7s ease,transform .7s ease;
-}
+    .project h3 { font-size: 21px; margin: 28px 0 12px; }
+    .project p { color: var(--muted); font-size: 12px; line-height: 1.8; max-width: 470px; }
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-top: auto;
+      padding-top: 27px;
+    }
 
-.reveal.visible { opacity:1; transform:translateY(0); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      border: 1px solid var(--line);
+      color: #9db0c5;
+      padding: 6px 8px;
+      font: 9px var(--mono);
+    }
 
-@media(max-width:800px) {
-  .hero { grid-template-columns:1fr; padding:75px 0; }
-  .visual { min-height:300px; }
-  .orbit { width:245px; height:245px; }
-  .grid { grid-template-columns:repeat(2,1fr); }
-  .nav-links { gap:14px; font-size:11px; }
-  .status { display:none; }
-}
+    .project-link { color: var(--cyan); font: 10px var(--mono); white-space: nowrap; }
+    .project-link:hover { color: white; }
 
-@media(max-width:560px) {
-  nav { height:auto; min-height:75px; flex-wrap:wrap; padding:18px 0; gap:15px; }
-  .nav-links { width:100%; justify-content:space-between; }
-  h1 { letter-spacing:-3px; }
-  .grid,.projects { grid-template-columns:1fr; }
-  .metrics { grid-template-columns:1fr; gap:18px; }
-  .metric { border-right:0; border-bottom:1px solid var(--border); padding:15px 0; }
-  .metric:last-child { border:0; }
-  footer { flex-direction:column; }
-}
-</style>
+    .stack-panel {
+      border: 1px solid var(--line);
+      padding: 35px;
+      background: linear-gradient(120deg, rgba(16,30,46,.85), rgba(9,15,25,.8));
+    }
+
+    .stack-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stack-item {
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      background: rgba(7,13,22,.65);
+      color: #c0d0df;
+      font: 10px var(--mono);
+      transition: .25s;
+    }
+
+    .stack-item:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    .manifesto {
+      padding: 80px 0;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at center, rgba(38,112,139,.13), transparent 65%);
+    }
+
+    .manifesto blockquote {
+      max-width: 800px;
+      margin: auto;
+      font-size: clamp(23px, 3.4vw, 39px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -.04em;
+    }
+
+    .manifesto blockquote span { color: var(--cyan); }
+    .manifesto p { color: var(--muted); font: 10px var(--mono); margin-top: 25px; letter-spacing: .12em; }
+
+    .contact-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      border: 1px solid rgba(77,232,224,.25);
+      padding: 38px;
+      background: linear-gradient(110deg, rgba(22,65,75,.28), rgba(12,20,32,.8));
+    }
+
+    .contact-panel p { color: var(--muted); font-size: 13px; margin-top: 12px; line-height: 1.8; }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #708197;
+      font: 9px var(--mono);
+      letter-spacing: .08em;
+    }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 800px) {
+      nav { gap: 14px; }
+      nav a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 75px; }
+      .visual { min-height: 390px; }
+      .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { display: block; }
+      .section-intro { margin-top: 18px; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { height: 68px; }
+      .hero { padding: 65px 0; }
+      .visual { min-height: 340px; transform: scale(.85); margin: -10px 0; }
+      .expertise-grid, .projects-grid { grid-template-columns: 1fr; }
+      .section { padding: 75px 0; }
+      .project-footer { align-items: flex-start; flex-direction: column; }
+      .contact-panel { flex-direction: column; align-items: flex-start; padding: 27px; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-
-<div class="container">
-
-<nav>
-  <a class="logo" href="#">SOBHY<span>.</span>NEGGazi</a>
-  <ul class="nav-links">
-    <li><a href="#expertise">Expertise</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#technology">Technology</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="status">● ENGINEERING / SYSTEMS</div>
-</nav>
-
-<main>
-<section class="hero">
-  <div>
-    <div class="eyebrow">IT INFRASTRUCTURE · SYSTEMS · RESILIENCE</div>
-    <h1>Engineering<br>the <span>Future.</span></h1>
-    <p class="hero-description">
-      I explore the architecture of resilient digital infrastructures,
-      from Linux systems and enterprise networks to cloud environments,
-      automation and disaster recovery.
-    </p>
-    <div class="actions">
-      <a href="#projects" class="btn primary">Explore my projects ↗</a>
-      <a href="https://github.com/sobhy-neggazi" target="_blank" rel="noopener noreferrer" class="btn">GitHub profile ↗</a>
+  <header class="topbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <a class="brand" href="#home">SOBHY<span>.</span>NEGGAZI</a>
+      <nav aria-label="Main navigation">
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#technology">Technology</a>
+        <a class="nav-cta" href="#contact">LET'S CONNECT ↗</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <div class="visual" aria-label="Abstract digital infrastructure visualization">
-    <div class="orbit">
-      <div class="core">SYSTEM<br>CORE</div>
-      <div class="node one"></div>
-      <div class="node two"></div>
-      <div class="node three"></div>
-    </div>
-  </div>
-</section>
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">IT Infrastructure · Systems · Resilience</div>
+        <h1>
+          ENGINEERING
+          <span class="outline">DIGITAL</span>
+          <span class="accent">RESILIENCE.</span>
+        </h1>
+        <p class="hero-description">
+          Exploring and engineering reliable digital infrastructure.
+          Focused on data center systems, Linux environments, automation,
+          infrastructure resilience and disaster recovery.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">EXPLORE PROJECTS <span>↗</span></a>
+          <a class="button button-secondary" href="https://github.com/Sobhy-NEGGAZI" target="_blank" rel="noopener noreferrer">GITHUB PROFILE ↗</a>
+        </div>
+        <div class="scroll-note">SCROLL TO EXPLORE &nbsp; ↓</div>
+      </div>
 
-<div class="metrics reveal">
-  <div class="metric">
-    <strong>Infrastructure Engineering</strong>
-    <small>SYSTEMS / NETWORKS / DATA CENTERS</small>
-  </div>
-  <div class="metric">
-    <strong>Digital Resilience</strong>
-    <small>BUSINESS CONTINUITY / DISASTER RECOVERY</small>
-  </div>
-  <div class="metric">
-    <strong>Open Source</strong>
-    <small>AUTOMATION / LINUX / ENGINEERING</small>
-  </div>
-</div>
+      <div class="visual" aria-label="Abstract data center server visualization">
+        <div class="float-label label-one">SYSTEM STATUS &nbsp; <strong>● ONLINE</strong></div>
+        <div class="core">
+          <div class="core-top"><span>INFRA.NODE_01</span><span>ACTIVE</span></div>
+          <div class="server-stack">
+            <div class="server"><span></span><i></i></div>
+            <div class="server"><span style="width:72%"></span><i></i></div>
+            <div class="server"><span style="width:45%"></span><i></i></div>
+            <div class="server"><span style="width:82%"></span><i></i></div>
+          </div>
+          <div class="core-bottom"><span>RESILIENCE</span><span>SYS / NET</span></div>
+        </div>
+        <div class="float-label label-two">ARCHITECTURE / <strong>01—∞</strong></div>
+      </div>
+    </section>
 
-<section id="expertise" class="reveal">
-  <div class="section-label">01 / CORE EXPERTISE</div>
-  <h2>Building resilient systems.</h2>
-  <p class="section-intro">
-    Technology is not just about deploying infrastructure.
-    It is about designing systems that remain reliable, secure
-    and recoverable under real-world constraints.
-  </p>
+    <section class="section" id="expertise">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-index">01 / CORE DOMAINS</div>
+            <h2>Infrastructure.<br>Beyond the ordinary.</h2>
+          </div>
+          <p class="section-intro">
+            Building a practical foundation around the systems and disciplines
+            that keep digital services available, secure and resilient.
+          </p>
+        </div>
 
-  <div class="grid">
-    <article class="card">
-      <div class="number">01 — INFRASTRUCTURE</div>
-      <h3>Data Center & Systems</h3>
-      <p>Enterprise infrastructure, virtualization, storage, Linux and Windows Server environments.</p>
-    </article>
-    <article class="card">
-      <div class="number">02 — CONNECTIVITY</div>
-      <h3>Networks & Architecture</h3>
-      <p>Enterprise networking, WAN/LAN architecture, network services and infrastructure monitoring.</p>
-    </article>
-    <article class="card">
-      <div class="number">03 — CLOUD</div>
-      <h3>Cloud & Platforms</h3>
-      <p>Hybrid infrastructure, open-source platforms, PostgreSQL and modern application environments.</p>
-    </article>
-    <article class="card">
-      <div class="number">04 — AUTOMATION</div>
-      <h3>Infrastructure Automation</h3>
-      <p>Python, Bash, operational tooling, validation and repeatable infrastructure workflows.</p>
-    </article>
-    <article class="card">
-      <div class="number">05 — RESILIENCE</div>
-      <h3>Disaster Recovery</h3>
-      <p>RTO/RPO, backup strategies, recovery validation and business continuity engineering.</p>
-    </article>
-    <article class="card">
-      <div class="number">06 — GOVERNANCE</div>
-      <h3>IT Governance & Security</h3>
-      <p>Risk management, IT governance, security frameworks and enterprise resilience.</p>
-    </article>
-  </div>
-</section>
+        <div class="expertise-grid">
+          <article class="expertise-card reveal">
+            <div class="card-number">01 — SYSTEMS</div>
+            <h3>Systems Engineering</h3>
+            <p>Linux environments, Windows Server, system administration and infrastructure operations.</p>
+          </article>
+          <article class="expertise-card reveal">
+            <div class="card-number">02 — DATA CENTER</div>
+            <h3>Data Center Infrastructure</h3>
+            <p>Virtualization, storage, infrastructure architecture and operational reliability.</p>
+          </article>
+          <article class="expertise-card reveal">
+            <div class="card-number">03 — AUTOMATION</div>
+            <h3>Automation & Tooling</h3>
+            <p>Python, Bash and practical tools designed to reduce repetitive operational work.</p>
+          </article>
+          <article class="expertise-card reveal">
+            <div class="card-number">04 — RESILIENCE</div>
+            <h3>Disaster Recovery</h3>
+            <p>Recovery planning, RTO/RPO concepts, validation and continuity-oriented engineering.</p>
+          </article>
+          <article class="expertise-card reveal">
+            <div class="card-number">05 — NETWORKS</div>
+            <h3>Systems & Networks</h3>
+            <p>Network infrastructure, connectivity, monitoring and service availability.</p>
+          </article>
+          <article class="expertise-card reveal">
+            <div class="card-number">06 — GOVERNANCE</div>
+            <h3>IT Governance</h3>
+            <p>Infrastructure risk, security practices, operational frameworks and technology decisions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="projects" class="reveal">
-  <div class="section-label">02 / SELECTED ENGINEERING</div>
-  <h2>Open-source projects.</h2>
-  <p class="section-intro">
-    Practical explorations in infrastructure engineering,
-    operational automation and digital resilience.
-  </p>
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-index">02 / SELECTED WORK</div>
+            <h2>Ideas into<br>working systems.</h2>
+          </div>
+          <p class="section-intro">
+            Open-source experiments and practical engineering projects.
+            Each repository is a step toward more reliable infrastructure.
+          </p>
+        </div>
 
-  <div class="grid projects">
-    <article class="card">
-      <div class="project-type">LINUX / MONITORING</div>
-      <h3>Linux Infra Healthcheck</h3>
-      <p>Read-only Bash-based health checks for Linux infrastructure and system visibility.</p>
-      <a class="project-link" href="https://github.com/sobhy-neggazi/linux-infra-healthcheck" target="_blank" rel="noopener noreferrer">Explore repository ↗</a>
-    </article>
+        <div class="projects-grid">
+          <article class="project reveal">
+            <div class="project-top"><span>PROJECT / 001</span><span>LINUX</span></div>
+            <h3>Linux Infra Healthcheck</h3>
+            <p>A read-only Bash utility for checking essential Linux infrastructure health indicators.</p>
+            <div class="project-footer">
+              <div class="tags"><span class="tag">BASH</span><span class="tag">LINUX</span><span class="tag">MONITORING</span></div>
+              <a class="project-link" href="https://github.com/Sobhy-NEGGAZI/linux-infra-healthcheck" target="_blank" rel="noopener noreferrer">VIEW REPO ↗</a>
+            </div>
+          </article>
 
-    <article class="card">
-      <div class="project-type">DATABASE / INFRASTRUCTURE</div>
-      <h3>InfraDB PostgreSQL</h3>
-      <p>Exploration of PostgreSQL infrastructure, database architecture and operational practices.</p>
-      <a class="project-link" href="https://github.com/sobhy-neggazi/InfraDB-PostgreSQL" target="_blank" rel="noopener noreferrer">Explore repository ↗</a>
-    </article>
+          <article class="project reveal">
+            <div class="project-top"><span>PROJECT / 002</span><span>DATABASE</span></div>
+            <h3>InfraDB PostgreSQL</h3>
+            <p>A project exploring PostgreSQL in infrastructure environments and database operations.</p>
+            <div class="project-footer">
+              <div class="tags"><span class="tag">POSTGRESQL</span><span class="tag">DATABASE</span></div>
+              <a class="project-link" href="https://github.com/Sobhy-NEGGAZI/InfraDB-PostgreSQL" target="_blank" rel="noopener noreferrer">VIEW REPO ↗</a>
+            </div>
+          </article>
 
-    <article class="card">
-      <div class="project-type">AUTOMATION / RECOVERY</div>
-      <h3>OpenInfra DR Automation</h3>
-      <p>Infrastructure automation concepts for disaster recovery and operational resilience.</p>
-      <a class="project-link" href="https://github.com/sobhy-neggazi/OpenInfra-DR-Automation" target="_blank" rel="noopener noreferrer">Explore repository ↗</a>
-    </article>
+          <article class="project reveal">
+            <div class="project-top"><span>PROJECT / 003</span><span>RECOVERY</span></div>
+            <h3>OpenInfra DR Automation</h3>
+            <p>Automation concepts for infrastructure disaster recovery and repeatable recovery workflows.</p>
+            <div class="project-footer">
+              <div class="tags"><span class="tag">AUTOMATION</span><span class="tag">DR</span></div>
+              <a class="project-link" href="https://github.com/Sobhy-NEGGAZI/OpenInfra-DR-Automation" target="_blank" rel="noopener noreferrer">VIEW REPO ↗</a>
+            </div>
+          </article>
 
-    <article class="card">
-      <div class="project-type">PYTHON / RESILIENCE</div>
-      <h3>ResilienceLint</h3>
-      <p>Open-source resilience validation with YAML-based RTO/RPO policy checks.</p>
-      <a class="project-link" href="https://github.com/sobhy-neggazi/ResilienceLint" target="_blank" rel="noopener noreferrer">Explore repository ↗</a>
-    </article>
-  </div>
-</section>
+          <article class="project reveal">
+            <div class="project-top"><span>PROJECT / 004</span><span>RESILIENCE</span></div>
+            <h3>ResilienceLint</h3>
+            <p>An open-source validation tool for resilience requirements, including RTO/RPO configuration checks.</p>
+            <div class="project-footer">
+              <div class="tags"><span class="tag">PYTHON</span><span class="tag">YAML</span><span class="tag">RTO / RPO</span></div>
+              <a class="project-link" href="https://github.com/Sobhy-NEGGAZI/ResilienceLint" target="_blank" rel="noopener noreferrer">VIEW REPO ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="technology" class="reveal">
-  <div class="section-label">03 / TECHNOLOGY LANDSCAPE</div>
-  <h2>Tools & ecosystems.</h2>
-  <p class="section-intro">
-    Technologies and platforms relevant to modern enterprise infrastructure.
-  </p>
+    <section class="section" id="technology">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-index">03 / TECHNOLOGY LANDSCAPE</div>
+            <h2>The tools behind<br>the infrastructure.</h2>
+          </div>
+          <p class="section-intro">
+            Technologies across professional practice, hands-on projects
+            and areas of ongoing exploration.
+          </p>
+        </div>
 
-  <div class="stack">
-    <span>Linux</span>
-    <span>Windows Server</span>
-    <span>Python</span>
-    <span>Bash</span>
-    <span>PostgreSQL</span>
-    <span>VMware</span>
-    <span>Nutanix</span>
-    <span>Docker</span>
-    <span>Kubernetes</span>
-    <span>Zabbix</span>
-    <span>Networking</span>
-    <span>Virtualization</span>
-    <span>Cybersecurity</span>
-    <span>Disaster Recovery</span>
-    <span>IT Governance</span>
-  </div>
-</section>
+        <div class="stack-panel reveal">
+          <div class="stack-list">
+            <span class="stack-item">LINUX</span>
+            <span class="stack-item">WINDOWS SERVER</span>
+            <span class="stack-item">BASH</span>
+            <span class="stack-item">PYTHON</span>
+            <span class="stack-item">POSTGRESQL</span>
+            <span class="stack-item">VMWARE</span>
+            <span class="stack-item">NUTANIX</span>
+            <span class="stack-item">DOCKER</span>
+            <span class="stack-item">KUBERNETES</span>
+            <span class="stack-item">ZABBIX</span>
+            <span class="stack-item">NETWORKING</span>
+            <span class="stack-item">STORAGE</span>
+            <span class="stack-item">DISASTER RECOVERY</span>
+            <span class="stack-item">IT GOVERNANCE</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="reveal">
-  <div class="section-label">04 / PERSPECTIVE</div>
-  <div class="quote">
-    “The world is governed by very different personages from what is imagined by those who are not behind the scenes.”
-    <small>— BENJAMIN DISRAELI · CONINGSBY (1844)</small>
-  </div>
-</section>
+    <section class="manifesto">
+      <div class="container reveal">
+        <blockquote>
+          Technology is not only about building systems.
+          It is about building systems that <span>endure.</span>
+        </blockquote>
+        <p>RELIABILITY · CONTINUITY · RESILIENCE</p>
+      </div>
+    </section>
 
-<section id="contact" class="contact reveal">
-  <div class="section-label">05 / CONNECT</div>
-  <h2>Let's build what lasts.</h2>
-  <p>
-    Interested in infrastructure engineering, open-source initiatives,
-    digital resilience and the future of enterprise IT?
-    Let's connect.
-  </p>
-  <a href="https://github.com/sobhy-neggazi" target="_blank" rel="noopener noreferrer" class="btn primary">Connect on GitHub ↗</a>
-</section>
-</main>
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="section-index">04 / CONNECTION</div>
+            <h2>Let's build what<br>comes next.</h2>
+            <p>Open to meaningful technical discussions, knowledge exchange<br>and collaboration around infrastructure and resilience.</p>
+          </div>
+          <a class="button button-primary" href="https://github.com/Sobhy-NEGGAZI" target="_blank" rel="noopener noreferrer">CONNECT ON GITHUB ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  <span>© 2026 SOBHY NEGGazi</span>
-  <span>ENGINEERED FOR RESILIENCE.</span>
-  <span>ALGIERS / DIGITAL WORLD</span>
-</footer>
+  <footer class="container">
+    <span>© <span id="year"></span> SOBHY NEGGAZI</span>
+    <span>ENGINEERED FOR RELIABILITY.</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
 
-</div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-<script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
-
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
 </body>
 </html>
